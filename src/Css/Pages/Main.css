@@ -1,0 +1,227 @@
+/* width */
+::-webkit-scrollbar {
+    width: 5px;
+  }
+  /* Track */
+  ::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px grey; 
+    border-radius: 10px;
+  }
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #ADADAD; 
+    border-radius: 10px;
+  }
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: gray; 
+  }
+ol, ul{
+    padding-left: 1rem !important;
+}
+
+#row-main{
+    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 2fr 3fr 3fr 3fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: 
+    "ticket dc dc dc"
+    "owner po d c"
+    "driver po d c"
+    "customer po d c"
+}
+#row-main .grid-top-main:nth-child(1){
+    grid-area: ticket;
+}
+#row-main .grid-top-main:nth-child(2){
+    grid-area: owner;
+}
+#row-main .grid-top-main:nth-child(3){
+    grid-area: driver;
+}
+#row-main .grid-top-main:nth-child(4){
+    grid-area: customer;
+}
+#row-main .grid-top-main:nth-child(5){
+    grid-area: dc;
+    height: 100%;
+}
+#row-main .grid-top-main:nth-child(6){
+    grid-area: po;
+}
+#row-main .grid-top-main:nth-child(7){
+    grid-area: d;
+}
+#row-main .grid-top-main:nth-child(8){
+    grid-area: c;
+}
+.circle-masuk{
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+    border-radius: 5px;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.foreach-chart{
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: #1767B3;
+}
+.chart-doughnut{
+    position: relative;
+}
+.icon-doughnut{
+position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -20%);
+}
+/* .chart-doughnut{
+    position: relative;
+} */
+hr {
+    margin: .35rem 0 !important;
+    color: inherit;
+    border: 0;
+    border-top: var(--bs-border-width) solid;
+    opacity: .25;
+}
+.vl {
+    border-left: 1px solid green;
+  }
+#total-teknisi{
+    background-color: #FFB800;
+}
+#total-divisi{
+    background-color: #7AC241;
+}
+#total-driver{
+    background-color: #EC2028;
+}
+
+.total-laporan{
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+    border-radius: 5px;
+    width: 100%;
+}
+.header-tl{
+    background-color: #1767B3;
+    justify-content: center;
+    border-radius: 5px;
+}
+.htl-desc{
+    color: white;
+}
+.for-tl{
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+    border-radius: 5px;
+}
+
+.list-detail{
+    height: 28rem;
+    overflow-y: auto;
+}
+.header-main-bottom{
+    padding: 0 1rem;
+    border-radius: 5px;
+    color: white;
+    /* display: flex;
+    justify-content: space-between; */
+    /* text-align: star; */
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas: "hmb-3 hmb-2";
+    gap: 5px;
+}
+.foreach-header-main-bottom{
+    /* padding: 0 2rem; */
+    border-radius: 5px;
+    color: white;
+    /* display: flex;
+    justify-content: space-between; */
+    align-items: start;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas: "hmb-2 hmb-3";
+    gap: 5px;
+}
+.header-main-bottom p:nth-child(2){
+    grid-area: hmb-2;
+}
+.header-main-bottom p:nth-child(3){
+    grid-area: hmb-3;
+}
+
+.header-ld{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: "left left right";
+}
+.header-ld p:nth-child(1){
+    grid-area: left;
+    margin-bottom: 0 !important;
+}
+.header-ld p:nth-child(2){
+    grid-area: right;
+    text-align: right;
+    margin-bottom: 0 !important;
+}
+
+.for-ld{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: "left left right"
+}
+.for-ld p:nth-child(1){
+    grid-area: left;
+    margin-bottom: 0 !important;
+}
+.for-ld p:nth-child(2){
+    grid-area: right;
+    text-align: right;
+    margin-bottom: 0 !important;
+}
+
+.apexcharts-yaxis-title-text {
+    display: none !important;
+}
+#SvgjsText1607{
+    display: none !important;
+}
+#SvgjsText1629{
+    display: none !important;
+}
+#SvgjsText1816{
+    display: none !important;
+}
+#SvgjsText1838{
+    display: none !important;
+}
+#SvgjsG1609{
+    display: none !important;
+}
+#SvgjsG1818{
+    display: none !important;
+}
+.apx-legend-position-bottom{
+    display: none !important;
+}
+
+#col-list-status{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+}
+.list-status{
+    display: flex;
+    align-items: center;
+}
+.rectangle{
+    width: 15px;
+    height: 15px;
+}

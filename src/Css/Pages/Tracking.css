@@ -1,0 +1,61 @@
+.header-status .nav-link{
+  padding: 2.5px 10px !important;
+  color: grey;
+}
+.header-status .nav-link.active{
+  background-color: #1767B3 !important;
+  border-radius: 10px !important;
+  color: white !important;
+}
+
+#sidebar-maps{
+    background-color: white;
+}
+
+.circle-status{
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+}
+
+.search {
+    width: 100%;
+    position: relative;
+    display: flex;
+    box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+    border-radius: 10px;
+  }
+  .search .form-control{
+    border: none !important;
+    border-radius: 10px;
+  }
+  .searchTerm {
+    width: 100%;
+    border: none !important;
+    padding: 5px;
+    height: 20px;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+    color: #9DBFAF;
+  }
+  
+  .searchTerm:focus{
+    color: #00B4CC;
+  }
+  
+  .searchButton {
+    /* width: 40px;
+    height: 36px; */
+    border: none;
+    background: none !important;
+    text-align: center;
+    color: #1767B3;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-size: 20px;
+  }
+
+.driver-tracking{
+    height: 55vh;
+    overflow-y: auto;
+}

@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+.apexcharts-datalabels-group text{
+    font-family: 'Poppins', sans-serif !important;
+    font-size: calc(50% + 2.5vmin)!important;
+    fill: #1767B3 !important;
+    font-weight: bold; 
+}
+
+.ticket-chart-null{
+    height: 6rem;
+    width: 6rem;
+    text-align: center;
+    padding: 1.25rem 1rem;
+    border-radius: 50%;
+}
+
+.ticket-border{
+    height: 5rem;
+    width: 5rem;
+    text-align: center;
+    padding: 1.25rem 1rem;
+    border-radius: 50%;
+}
+.ticket-border h3{
+    text-align: center;
+}
+.ticket-header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+    border-radius: 5px;
+}
+.ticket-header-top{
+    position: relative;
+}
+.icon-abs{
+    line-height: 75%;
+    position: absolute;
+    top: 0;
+}
+.chart-multiple{
+    padding: 0 2.5rem;
+    min-height: 2rem !important;
+    width: 15rem;
+}
+
+.page-ticket-header{
+    display: grid;
+    grid-template-columns: 2fr 2fr 2fr 2fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: 
+    "t1 t1 t2 t3"
+    "t4 t5 t6 t7";
+    gap: 15px;
+}
+.page-ticket-header .ticket-header:nth-child(1){
+    grid-area: t1;
+}
+.page-ticket-header .ticket-header:nth-child(2){
+    grid-area: t2;
+}
+.page-ticket-header .ticket-header:nth-child(3){
+    grid-area: t3;
+}
+.page-ticket-header .ticket-header:nth-child(4){
+    grid-area: t4;
+}
+.page-ticket-header .ticket-header:nth-child(5){
+    grid-area: t5;
+}
+.page-ticket-header .ticket-header:nth-child(6){
+    grid-area: t6;
+}
+.page-ticket-header .ticket-header:nth-child(7){
+    grid-area: t7;
+}
+
+
+
+.total-laporan-ticket{
+    position: relative;
+}
+.total-laporan-ticket .multi-axis{
+    position: relative;
+}
+.title-multi-axis{
+    position: absolute;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100% !important;
+}
+.select-multi-axis{
+    background-color: #1767B3 !important;
+    color: white !important;
+    border-radius: 5px !important;
+    width: 25% !important;
+}
+
+
+
+#page-ticket-bottom-thead{ 
+    background-color: #1767B3 !important;
+    color: white !important;
+    --bs-table-bg: none !important;
+    --bs-table-color: none !important;
+}
+.table>:not(caption)>*>* {
+    background-color: none !important;
+}

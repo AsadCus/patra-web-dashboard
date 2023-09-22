@@ -1,0 +1,48 @@
+#Navbar{
+    background-color: white;
+    box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+}
+.nav-active{
+    color: blue !important;
+   }
+   .nav-active {
+    border-bottom: 3px solid #29b6f6;
+    transition: border-bottom .5s ease-in-out;
+  }
+.Nav-Menu{
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.list-navbar{
+    display: flex !important;
+    justify-content: center;
+    width: 100%;
+}
+.list-navbar .menu{
+    text-decoration: none;
+    color: black;
+}
+.active {
+    color: #1767B3 !important;
+    /* border-bottom: 3px solid #29b6f6; */
+    /* background-color: blue; */
+    transition: border-bottom .5s ease-in-out;
+  }
+
+.Nav-Profile{
+    background-color: transparent !important;
+    border: none !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.Nav-Profile img{
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+}
+.Nav-Profile p{
+    color: black !important;
+    text-wrap: nowrap;
+}
