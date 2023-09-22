@@ -1,0 +1,58 @@
+.hr {
+    margin: .35rem 0 !important;
+    color: inherit;
+    border: 0;
+    border-top: var(--bs-border-width) solid;
+    opacity: .25;
+}
+.chart-multiple-kategori{
+    /* padding: 0 2.5rem; */
+    margin-left: -2rem;
+    min-height: 2rem !important;
+    width: 19.5rem;
+}
+.list-chart-top{
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+    border-radius: 5px;
+}
+
+.parent-chart-kategori{
+    display: flex;
+    justify-content: start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    /* display: grid;
+    grid-template-columns: 24% 24% 24% 24%;
+    grid-template-rows: auto auto;
+    grid-template-areas: 
+    "kat1 kat2 kat3 kat4"
+    "kat5 kat6 kat7 kat8";
+    gap: 15px; */
+}
+.parent-chart-kategori .list-chart-top{
+    margin-top: 1rem;
+}
+/* .parent-chart-kategori .list-chart-top:nth-child(1){
+    grid-area: kat1;
+}
+.parent-chart-kategori .list-chart-top:nth-child(2){
+    grid-area: kat2;
+}
+.parent-chart-kategori .list-chart-top:nth-child(3){
+    grid-area: kat3;
+}
+.parent-chart-kategori .list-chart-top:nth-child(4){
+    grid-area: kat4;
+}
+.parent-chart-kategori .list-chart-top:nth-child(5){
+    grid-area: kat5;
+}
+.parent-chart-kategori .list-chart-top:nth-child(6){
+    grid-area: kat6;
+}
+.parent-chart-kategori .list-chart-top:nth-child(7){
+    grid-area: kat7;
+}
+.parent-chart-kategori .list-chart-top:nth-child(8){
+    grid-area: kat8;
+} */
