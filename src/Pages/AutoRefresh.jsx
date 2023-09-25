@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 function AutoRefreshPage() {
     useEffect(() => {
       // Use a setTimeout to add a delay before refreshing the page.
-      const delay = 5000; // 5000 milliseconds (5 seconds)
+      const delay = 1000; // 5000 milliseconds (5 seconds)
   
       const timer = setTimeout(() => {
         window.location.reload();

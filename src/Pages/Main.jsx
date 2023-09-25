@@ -5,7 +5,7 @@ import Row from 'react-bootstrap/Row';
 
 // import { componentDidMount } from "react"
 import Col from 'react-bootstrap/Col';
-import Form from 'react-bootstrap/Form';
+// import Form from 'react-bootstrap/Form';
 // import Container from 'react-bootstrap/Container';
 import '../Css/Pages/Main.css';
 import '../Css/Font.css'; 
@@ -18,6 +18,7 @@ import PieChartDone from '../Charts/PieChartDone';
 import PieChartClosed from '../Charts/PieChartClosed';
 
 import MultiLineChart from '../Charts/MultiLineHari';
+import MultiLineChartBulan from '../Charts/MultiLineBulan';
 
 // import AutoRefreshPage from '../Pages/AutoRefresh';
 
@@ -80,24 +81,16 @@ function Main ()  {
         setClose(result.data.data.status.closed);
       })
       .catch((error) => console.log(error));
-  }, []);
 
-  // D R I V E R
-  useEffect(() => {
-    const token = sessionStorage.getItem("jwttoken");
-     axios.get('https://apipatra.spero-lab.id/api/dashboard/driver', { headers: {"Authorization" : `Bearer ${token}`} })
-      .then((result) => {
-        console.log(result.data.data);
-        setDriver(result.data.data);
-        setDriverList(result.data.data.drivers)
-        console.log(setDriverList);
-      })
-      .catch((error) => console.log(error));
-  }, []);
+      axios.get('https://apipatra.spero-lab.id/api/dashboard/driver', { headers: {"Authorization" : `Bearer ${token}`} })
+       .then((result) => {
+         console.log(result.data.data);
+         setDriver(result.data.data);
+         setDriverList(result.data.data.drivers)
+         console.log(setDriverList);
+       })
+       .catch((error) => console.log(error));
 
-  // P R O C E S S   O W N E R
-  useEffect(() => {
-    const token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/dashboard/process-owner', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
         console.log(result.data.data);
@@ -106,6 +99,7 @@ function Main ()  {
       })
       .catch((error) => console.log(error));
   }, []);
+
 
 
 
@@ -278,7 +272,7 @@ function Main ()  {
                 <p className='md text-center'>Date</p>
               </div>
               <ol className='list-detail'>
-              {/* {PoList.map((item, id) => (
+              {PoList.map((item, id) => (
                   <li key={id}>
                     <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
                       <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
@@ -295,8 +289,8 @@ function Main ()  {
                         </div>
                     </div>
                   </li>
-                ))} */}
-                    <li>
+                ))}
+                    {/* <li>
                       <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
                         <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
                           <div className='d-flex align-items-center gap-3'>
@@ -455,7 +449,7 @@ function Main ()  {
                             <p className='sm'>13:23 WIB</p>
                           </div>
                       </div>
-                    </li>
+                    </li> */}
               </ol>
             </div>
           </div>
@@ -466,7 +460,7 @@ function Main ()  {
                 <p className='md text-center'>Date</p>
               </div>
               <ol className='list-detail'>
-                {/* {DriverList.map((item, id) => (
+                {DriverList.map((item, id) => (
                   <li key={id}>
                     <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
                         <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
@@ -483,8 +477,8 @@ function Main ()  {
                           </div>
                     </div>  
                   </li>
-                ))} */}
-                <li>
+                ))}
+                {/* <li>
                       <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
                         <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
                           <div className='d-flex align-items-center gap-3'>
@@ -643,7 +637,7 @@ function Main ()  {
                             <p className='sm'>13:23 WIB</p>
                           </div>
                       </div>
-                    </li>
+                    </li> */}
               </ol>
             </div>
           </div>
@@ -822,37 +816,15 @@ function Main ()  {
           <Row>
             <Col sm={6}>
               <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
                   <MultiLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Per Hari</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
-                </div>
               </div>
               </Col>
             <Col sm={6}>
               <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
-                  <MultiLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Per Hari</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
-                </div>
+                  <MultiLineChartBulan/>
               </div>
               </Col>
-            {/* <Col sm={12} className='mt-3 total-laporan py-3 px-5' id='col-list-status'>
+            <Col sm={12} className='mt-3 total-laporan py-3 px-5' id='col-list-status'>
               <div className='list-status gap-1'>
                 <div className='rectangle bg-blue'></div>
                 <p>Masuk</p>
@@ -877,8 +849,8 @@ function Main ()  {
                 <div className='rectangle bg-purple'></div>
                 <p>Reopen</p>
               </div>
-            </Col> */}
-            <Col sm={12} className='mt-3 total-laporan py-3 px-5' id='col-list-status'>
+            </Col>
+            {/* <Col sm={12} className='mt-3 total-laporan py-3 px-5' id='col-list-status'>
                 <div className='list-status gap-1'>
                   <div className='rectangle bg-blue'></div>
                   <p>Low</p>
@@ -891,7 +863,7 @@ function Main ()  {
                   <div className='rectangle bg-red'></div>
                   <p>High</p>
                 </div>
-              </Col>
+              </Col> */}
           </Row>
       </div>
     )

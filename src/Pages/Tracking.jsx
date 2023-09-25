@@ -23,19 +23,29 @@ function Tracking ()  {
   const [ListTicket, setListTicket,] = useState([]);
   useEffect(() => {
     const token = sessionStorage.getItem("jwttoken");
-     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
-      .then((result) => {
-        console.log(result.data.data);
-        setTicket(result.data.data);
-        setListTicket(result.data.data);
-      })
-      .catch((error) => console.log(error));
+    axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
+    .then((result) => {
+      console.log(result.data.data);
+      setTicket(result.data.data);
+      setListTicket(result.data.data);
+    })
+    .catch((error) => console.log(error));
   }, []);
   const totalTicket = Ticket.length;
   // const statusTicket = ListTicket.activity.id;
   console.log(ListTicket)
   
-
+  
+  const [Kategori, setKategori,] = useState([]);
+  useEffect(() => {
+    const token = sessionStorage.getItem("jwttoken");
+     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/category', { headers: {"Authorization" : `Bearer ${token}`} })
+      .then((result) => {
+        console.log(result.data.data);
+        setKategori(result.data.data);
+      })
+      .catch((error) => console.log(error));
+  }, []);
 
   // D R I V E R
   const [Driver, setDriver,] = useState([]);
@@ -51,11 +61,6 @@ function Tracking ()  {
       .catch((error) => console.log(error));
   }, []);
   const totalDriver = Driver.count;
-
-  // const TicketOpen = Ticket;
-  // console.log(totalTicket)
-  // console.log(totalDriver)
-  // console.log(ListTicket)
 
     return (
       <div className='PageTracking '>
@@ -81,21 +86,13 @@ function Tracking ()  {
                     </div>
                   </div>
                 ))} */}
-                    <div className='my-2 d-flex gap-2 align-items-center text-grey'>
-                      <FontAwesomeIcon icon={faCar} />
-                      <p>Kategori 1</p>
-                      <p>(1234)</p>
-                    </div>
-                    <div className='my-2 d-flex gap-2 align-items-center text-grey'>
-                      <FontAwesomeIcon icon={faCar} />
-                      <p>Kategori 2</p>
-                      <p>(2345)</p>
-                    </div>
-                    <div className='my-2 d-flex gap-2 align-items-center text-grey'>
-                      <FontAwesomeIcon icon={faCar} />
-                      <p>Kategori 3</p>
-                      <p>(3456)</p>
-                    </div>
+                {Kategori.map((item) => (
+                  <div className='my-2 d-flex gap-2 align-items-center text-grey' key={item.id}>
+                  <FontAwesomeIcon icon={faCar} />
+                  <p>{item.name}</p>
+                  <p>({item.value})</p>
+                </div>
+                ))}
               </div>
               <div className="search my-4">
                   <Form.Control type="text" class="searchTerm" placeholder="Search" />

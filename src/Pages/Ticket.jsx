@@ -5,8 +5,11 @@ import ReactApexChart from "react-apexcharts";
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Table from 'react-bootstrap/Table';
-import MultiAxisLineChart from '../Charts/MultiLineHari';
-import Form from 'react-bootstrap/Form';
+import MultiLineChart from '../Charts/MultiLineHariTicket';
+import MultiLineChartBulan from '../Charts/MultiLineBulanTicket';
+import MultiLineChartPriorityHari from '../Charts/MultiLineHariTicketPriority';
+import MultiLineChartPriorityBulan from '../Charts/MultiLineBulanTicketPriority';
+// import Form from 'react-bootstrap/Form';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import axios from 'axios';
@@ -91,10 +94,10 @@ function Ticket ()  {
         setDoneHigh(result.data.data.status.done.priority[2].value);
         setTotalDone(result.data.data.status.done.value);
         // C L O S E
-        setCloseLow(result.data.data.status.close.priority[0].value);
-        setCloseMedium(result.data.data.status.close.priority[1].value);
-        setCloseHigh(result.data.data.status.close.priority[2].value);
-        setTotalClose(result.data.data.status.close.value);
+        setCloseLow(result.data.data.status.closed.priority[0].value);
+        setCloseMedium(result.data.data.status.closed.priority[1].value);
+        setCloseHigh(result.data.data.status.closed.priority[2].value);
+        setTotalClose(result.data.data.status.closed.value);
 
 
         // console.log(setLow - setMedium - setHigh)
@@ -327,9 +330,21 @@ function Ticket ()  {
     }
   };
 
-  // const variable = 2;
 
-  console.log(TotalMasuk)
+  //  C L O S E
+  const [ListTicket, setListTicket] = useState([]);
+
+  useEffect(() => {
+   const token = sessionStorage.getItem("jwttoken");
+    axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
+     .then((result) => {
+       console.log(result.data.data);  
+       setListTicket(result.data.data);  
+     })
+     .catch((error) => console.log(error));
+ }, []);
+
+ console.log('list ticket = ', ListTicket)
 
     return (
       <div className='PageTicket px-5'>
@@ -487,8 +502,8 @@ function Ticket ()  {
                 <div className='chart-multiple'>
                 {TotalReopen > 1 ? (
                   <ReactApexChart
-                  options={chartProcess.options}
-                  series={chartProcess.series}
+                  options={chartReopen.options}
+                  series={chartReopen.series}
                   type="donut"
                 />
       ) : (
@@ -563,7 +578,7 @@ function Ticket ()  {
               <div className='ticket-header-top'>
                 {/* <Chart options={options} series={series} type="pie" width="380" /> */}
                 <div className='chart-multiple'>
-                {TotalClose > 1 ? (
+                  {TotalClose > 1 ? (
                   <ReactApexChart
                   options={chartClose.options}
                   series={chartClose.series}
@@ -604,34 +619,12 @@ function Ticket ()  {
             <Row>
             <Col sm={6}>
               <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
-                  <MultiAxisLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Priority Ticket Per Bulan</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
-                </div>
+                  <MultiLineChart/>
               </div>
               </Col>
-              <Col sm={6}>
+            <Col sm={6}>
               <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
-                  <MultiAxisLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Priority Ticket Per Bulan</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
-                </div>
+                  <MultiLineChartBulan/>
               </div>
               </Col>
               <Col sm={12} className='mt-3 total-laporan py-3 px-5' id='col-list-status'>
@@ -662,37 +655,15 @@ function Ticket ()  {
               </Col>
             </Row>
             <Row className='mt-4'>
-            <Col sm={6}>
-              <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
-                  <MultiAxisLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Priority Ticket Per Bulan</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
+              <Col sm={6}>
+                <div className='total-laporan-ticket'>
+                    <MultiLineChartPriorityHari/>
                 </div>
-              </div>
               </Col>
               <Col sm={6}>
-              <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
-                  <MultiAxisLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Priority Ticket Per Bulan</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
+                <div className='total-laporan-ticket'>
+                    <MultiLineChartPriorityBulan/>
                 </div>
-              </div>
               </Col>
               <Col sm={12} className='mt-3 total-laporan py-3 px-5' id='col-list-status'>
                 <div className='list-status gap-1'>
@@ -725,27 +696,29 @@ function Ticket ()  {
               </tr>
             </thead>
             <tbody>
-              <tr className='text-center'>
-                <td>1</td>
-                <td>5658265</td>
-                <td>Tukar Armada</td>
-                <td>
-                  <p>12 Sept’ 2023</p>
-                  <p className='text-red'>11 : 14 WIB</p>
-                </td>
-                <td>
-                  <p>12 Sept’ 2023</p>
-                  <p className='text-red'>11 : 14 WIB</p>
-                </td>
-                <td className='text-blue'>
-                  <FontAwesomeIcon icon={faCar} />
-                  <p>Kategori 1</p>
-                </td>
-                <td className='text-blue'>
-                  <FontAwesomeIcon icon={faArrowRightToBracket} />
-                  <p>Forwarding</p>
-                </td>
-              </tr>
+              {ListTicket.map((item) => (
+                <tr className='text-center' key={item.id}>
+                  <td>{item.id}</td>
+                  <td>{item.ticket_code}</td>
+                  <td>Tukar Armada</td>
+                  <td>
+                    <p>12 Sept’ 2023</p>
+                    <p className='text-red'>11 : 14 WIB</p>
+                  </td>
+                  <td>
+                    <p>12 Sept’ 2023</p>
+                    <p className='text-red'>11 : 14 WIB</p>
+                  </td>
+                  <td className='text-blue'>
+                    <FontAwesomeIcon icon={faCar} />
+                    <p>Kategori 1</p>
+                  </td>
+                  <td className='text-blue'>
+                    <FontAwesomeIcon icon={faArrowRightToBracket} />
+                    <p>Forwarding</p>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </Table>
           </div>
