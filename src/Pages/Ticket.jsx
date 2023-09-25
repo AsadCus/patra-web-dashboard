@@ -60,9 +60,9 @@ function Ticket ()  {
 
    useEffect(() => {
     const token = sessionStorage.getItem("jwttoken");
-     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/summary', { headers: {"Authorization" : `Bearer ${token}`} })
+     axios.get('https://apipatra.spero-lab.id/api/ticket/summary', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data);  
+        console.log('PALING ATAS', result);  
         setPriority(result.data.data);
         setLow(result.data.data.total_priority.low);
         setMedium(result.data.data.total_priority.medium);
@@ -107,6 +107,7 @@ function Ticket ()  {
 
   // alert(Priority.length)
   // JQUERY HEADER DONUT
+  // alert(MasukLow)
   const chartMasuk = {
     series: [MasukLow, MasukMedium, MasukHigh],
   

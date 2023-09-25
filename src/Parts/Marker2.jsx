@@ -1,6 +1,6 @@
 import { Fragment, useState } from "react";
 import MarkerHelm from '../../public/Images/markerHelm.png';
-import Profile from '../../public/Images/motorIcon.png';
+import Profile from '../../public/Images/MotorIcon.png';
 import Kendala from '../../public/Images/banmotor.jpg';
 import '../Css/Parts/Marker.css';
 import Table from 'react-bootstrap/Table';
