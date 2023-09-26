@@ -2,6 +2,7 @@
 // import { useState } from 'react';
 // import { BrowserRouter as Router, Switch, Route, Link } from 'react-router-dom';
 import { Route, Routes } from 'react-router-dom';
+import './App.css'
 
 import Navbar from './Parts/Navbar';
 import Login from './Pages/Login';

@@ -13,14 +13,14 @@ let DoughnutChartWithIcon = () => {
     let token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/ticket/summary', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data);
+        // console.log(result.data.data);
         setChartExternal(result.data.data.status.open);
         setAllOpen(result.data.data.total_ticket);
       })
       .catch((error) => console.log(error));
 
       // console.log('')
-      console.log('WOIIIIIIIIIIIIIII', ChartExternal.value)
+      // console.log('WOIIIIIIIIIIIIIII', ChartExternal.value)
 
     // Data for the doughnut chart
     let data = {

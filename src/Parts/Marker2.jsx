@@ -35,20 +35,21 @@ function App() {
     let token = sessionStorage.getItem("jwttoken");
     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
     .then((result) => {
-      console.log('DATA TICKETTTTTTT', result.data.data);
+      // console.log('DATA TICKETTTTTTT', result.data.data);
       SetListTicket(result.data.data);
       for (let index = 0; index < result.data.data.length; index++) {
         if (result.data.data[index].detail_ticket !== null) {
-          console.log('wooooo', result.data.data.length)
+          // console.log('wooooo', result.data.data.length)
           let latData = (result.data.data[index].detail_ticket.lat === null ? getRandomFloat(-6, -7, 15) : result.data.data[index].detail_ticket.lat)
           let longData = (result.data.data[index].detail_ticket.long === null ? getRandomFloat(106.1, 106.3, 15) : result.data.data[index].detail_ticket.long)
           markers[index] = 
           {
             id: result.data.data[index].id,
             position: { lat: parseFloat(latData), lng: parseFloat(longData) },
-            namapelapor: "Yayan Ruhyan",
-            company: "PT Patrajasa",
-            informasi: "Ban Meledak",
+            ticketcode: result.data.data[index].ticket_code,
+            proses: result.data.data[index].activity.name,
+            informasi: result.data.data[index].detail_ticket.content,
+            color: result.data.data[index].activity.color,
             tanggal: "19-03-2023",
           }
         }
@@ -66,18 +67,8 @@ function App() {
   return parseFloat(str);
 }
   
-  console.log('wwww', Markers);
+  // console.log('wwww', Markers);
 
-  // let markers = [
-  //   {
-  //     id: 1,
-  //     position: { lat: -6.39850806754815, lng: 106.88613027971365 },
-  //     namapelapor: "Yayan Ruhyan",
-  //     company: "PT Patrajasa",
-  //     informasi: "Ban Meledak",
-  //     tanggal: "19-03-2023",
-  //   },
-  // ];
 
   let { isLoaded } = useLoadScript({
     googleMapsApiKey: import.meta.env.VITE_PUBLIC_GOOGLE_MAPS_API_KEY
@@ -103,7 +94,7 @@ function App() {
               onClick={() => setActiveMarker(null)}
               mapContainerStyle={{ width: "100%", height: "90vh" }}
             >
-              {Markers.map(({ id, position, namapelapor, company, informasi, tanggal }) => (
+              {Markers.map(({ id, position, ticketcode, proses, informasi, tanggal, color }) => (
                 <MarkerF
                   key={id}
                   position={position}
@@ -111,10 +102,11 @@ function App() {
                   icon={{
                     url: MarkerHelm,
                   }}
-                  namapelapor={namapelapor}
-                  company={company}
+                  ticketcode={ticketcode}
+                  proses={proses}
                   informasi={informasi}
                   tanggal={tanggal}
+                  color={color}
                 >
                   {activeMarker === id ? (
                     <InfoWindowF onCloseClick={() => setActiveMarker(null)}>
@@ -124,11 +116,11 @@ function App() {
                             <div className="header-maps-image p-2">
                               <img className='Profile' height={'25px'} src={Profile} alt="Profile" />
                             </div>
-                            <h3 className="text-white"></h3>
+                            <h3 className="text-white">{ticketcode}</h3>
                           </div>
                           <div className="header-maps-right">
-                            <div className="border-status-maps px-3 py-1">
-                              <p>Open</p>
+                            <div className="border-status-maps px-3 py-1" style={{backgroundColor: color}}>
+                              <p>{proses}</p>
                             </div>
                           </div>
                         </div>
@@ -150,11 +142,11 @@ function App() {
                             <tbody>
                               <tr>
                                 <td><h3>Nama</h3></td>
-                                <td colSpan={2}><h3>: {namapelapor}</h3></td>
+                                <td colSpan={2}><h3>: {ticketcode}</h3></td>
                               </tr>
                               <tr>
                                 <td><h3>Company</h3></td>
-                                <td colSpan={2}><h3>: {company}</h3></td>
+                                <td colSpan={2}><h3>: {proses}</h3></td>
                               </tr>
                               <tr>
                                 <td><h3>Informasi</h3></td>

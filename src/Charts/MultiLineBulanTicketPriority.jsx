@@ -14,13 +14,13 @@ const MultiAxisLineChart = () => {
     const token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/monthly', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data.months);
+        // console.log(result.data.data.months);
         setDataPerBulan(result.data.data.months);
       })
       .catch((error) => console.log(error));
     }, []);
 
-    console.log('data bulanan', DataPerBulan)
+    // console.log('data bulanan', DataPerBulan)
 
     let low = [];
     let medium = [];
@@ -30,9 +30,9 @@ const MultiAxisLineChart = () => {
       medium.push(el.priority[1].value);
       high.push(el.priority[2].value);
     });
-    console.log('close : ',low);
-    console.log('delete : ', medium);
-    console.log('done : ',high);
+    // console.log('close : ',low);
+    // console.log('delete : ', medium);
+    // console.log('done : ',high);
     
     
   const options = {

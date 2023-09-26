@@ -1,12 +1,8 @@
-// import React, { Component } from 'react';
-
 import Row from 'react-bootstrap/Row';
-// import Button from 'react-bootstrap/Button';
 
 // import { componentDidMount } from "react"
 import Col from 'react-bootstrap/Col';
-// import Form from 'react-bootstrap/Form';
-// import Container from 'react-bootstrap/Container';
+import Table from 'react-bootstrap/Table';
 import '../Css/Pages/Main.css';
 import '../Css/Font.css'; 
 
@@ -24,25 +20,14 @@ import MultiLineChartBulan from '../Charts/MultiLineBulan';
 // Font Awesome
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRightToBracket} from '@fortawesome/free-solid-svg-icons';
-// import { faArrowRightToBracket, faShare, faCheck, faShield } from '@fortawesome/free-solid-svg-icons';
 
 import TotalLaporan from '../../public/Images/total-laporan.png';
 import TotalDivisi from '../../public/Images/total-divisi.png';
 import TotalDriver from '../../public/Images/helm-icon.png';
 import TotalTeknisi from '../../public/Images/total-teknisi.png';
 
-// import FlatList from 'flatlist-react';
-
-
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-// import { Data } from '@react-google-maps/api';
-
-
-// import {PieChartMasuk} from 'chart.js';
-// import { Doughnut } from 'react-chartjs-2';
-
-
 
 function Main ()  {
   // T I C K E T   S U M M A R Y
@@ -54,6 +39,9 @@ function Main ()  {
   const [Reopen, setReopen] = useState([]);
   const [Done, setDone] = useState([]);
   const [Close, setClose] = useState([]);
+  
+  // T I C K E T
+  const [Ticket, setTicket] = useState([]);
 
   // D R I V E R
   const [Driver, setDriver] = useState([]);
@@ -69,7 +57,7 @@ function Main ()  {
     const token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/ticket/summary', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data);
+        // console.log(result.data.data);
         setPosts(result.data.data);
         setPriority(result.data.data.total_priority);
         setOpen(result.data.data.status.open);
@@ -83,18 +71,26 @@ function Main ()  {
 
       axios.get('https://apipatra.spero-lab.id/api/dashboard/driver', { headers: {"Authorization" : `Bearer ${token}`} })
        .then((result) => {
-         console.log(result.data.data);
+        //  console.log('DRIVERRRRRR',result.data.data);
          setDriver(result.data.data);
          setDriverList(result.data.data.drivers)
          console.log(setDriverList);
        })
-       .catch((error) => console.log(error));
+      //  .catch((error) => console.log(error));
+       console.log(DriverList)
 
      axios.get('https://apipatra.spero-lab.id/api/dashboard/process-owner', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data);
+        // console.log('PROSES OWNER COIIII',result.data.data);
         setPo(result.data.data);
         setPoList(result.data.data.process_owner)
+      })
+      .catch((error) => console.log(error));
+
+     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
+      .then((result) => {
+        // console.log(result.data.data);
+        setTicket(result.data.data);
       })
       .catch((error) => console.log(error));
   }, []);
@@ -271,12 +267,13 @@ function Main ()  {
                 <p className='md'>Process Owner</p>
                 <p className='md text-center'>Date</p>
               </div>
-              <ol className='list-detail'>
-              {PoList.map((item, id) => (
-                  <li key={id}>
+              <div className='list-detail'>
+              {PoList.map((item, index) => (
+                  <div key={index}>
                     <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
                       <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                        <div className='d-flex align-items-center gap-3'>
+                        <div className='d-flex align-items-center gap-2'>
+                          <p>{index+1}</p>
                           <div className='circle-status bg-lime text-center'></div>
                           </div>
                           <div>
@@ -284,173 +281,13 @@ function Main ()  {
                           </div>
                         </div>
                         <div className='text-end'>
-                          <p className='sm fw-bolder'>{item.email}</p>
-                          <p className='sm'>13:23 WIB</p>
+                          <p className='sm fw-bolder'>{item.role_id}</p>
+                          {/* <p className='sm'>13:23 WIB</p> */}
                         </div>
                     </div>
-                  </li>
+                  </div>
                 ))}
-                    {/* <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-red text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum Dolor Sit Amet</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-red text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li> */}
-              </ol>
+              </div>
             </div>
           </div>
           <div className='grid-top-main py-3 px-2'>
@@ -459,12 +296,13 @@ function Main ()  {
                 <p className='md'>Driver</p>
                 <p className='md text-center'>Date</p>
               </div>
-              <ol className='list-detail'>
-                {DriverList.map((item, id) => (
-                  <li key={id}>
+              <div className='list-detail'>
+                {DriverList.map((item, index) => (
+                  <div key={index}>
                     <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
                         <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
+                          <div className='d-flex align-items-center gap-2'>
+                            <p>{index+1}</p>
                             <div className='circle-status bg-lime text-center'></div>
                             </div>
                             <div>
@@ -472,173 +310,13 @@ function Main ()  {
                             </div>
                           </div>
                           <div className='text-end'>
-                            <p className='sm fw-bolder'>{item.phone_number}</p>
+                            <p className='sm fw-bolder'>{item.driver.driver_code}</p>
                             <p className='sm'>13:23 WIB</p>
                           </div>
                     </div>  
-                  </li>
+                  </div>
                 ))}
-                {/* <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-red text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum Dolor Sit Amet</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-red text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li> */}
-              </ol>
+              </div>
             </div>
           </div>
           <div className='grid-top-main py-3 px-2'>
@@ -647,168 +325,27 @@ function Main ()  {
                 <p className='md'>Ticket</p>
                 <p className='md text-center'>Date</p>
               </div>
-              <ol className='list-detail'>
-              <li>
+              <div className='list-detail'>
+                {Ticket.map((item, index) => (
+                    <div key={index}>
                       <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
+                          <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
+                            <div className='d-flex align-items-center gap-2'>
+                              <p>{index+1}.</p>
+                              <div className='circle-status text-center'style={{backgroundColor:item.activity.color}}></div>
+                              </div>
+                              <div>
+                                <p className='sm text-start ms-1'>{item.ticket_code}</p>
+                              </div>
                             </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
+                            <div className='text-end'>
+                              <p className='sm fw-bolder'>{item.start_time}</p>
+                              {/* <p className='sm'>13:23 WIB</p> */}
                             </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-red text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum Dolor Sit Amet</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-red text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-                    <li>
-                      <div className='foreach-header-main-bottom py-3 px-3 text-black fw-normal'>
-                        <div className='status-parent d-flex justify-content-start align-items-center mb-2'>
-                          <div className='d-flex align-items-center gap-3'>
-                            <div className='circle-status bg-lime text-center'></div>
-                            </div>
-                            <div>
-                              <p className='sm text-start ms-1'>Divisi Lorem Ipsum</p>
-                            </div>
-                          </div>
-                          <div className='text-end'>
-                            <p className='sm fw-bolder'>15-09-2023</p>
-                            <p className='sm'>13:23 WIB</p>
-                          </div>
-                      </div>
-                    </li>
-              </ol>
+                      </div>  
+                    </div>
+                  ))}
+              </div>
             </div>
           </div>
         </div>

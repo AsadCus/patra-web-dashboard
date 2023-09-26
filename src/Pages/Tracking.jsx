@@ -11,7 +11,7 @@ import MotorDriver from '../../public/Images/motor-driver.png';
 
 // import Maps from '../Parts/Maps'
 import Maps from '../Parts/Marker2'
-import { useEffect, useState } from 'react';
+import { forwardRef, useEffect, useState } from 'react';
 import axios from 'axios';
 // import Maps from '../Parts/Marker2'
 
@@ -21,45 +21,58 @@ function Tracking ()  {
   // T I C K E T
   const [Ticket, setTicket,] = useState([]);
   const [ListTicket, setListTicket,] = useState([]);
-  useEffect(() => {
-    const token = sessionStorage.getItem("jwttoken");
-    axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
-    .then((result) => {
-      console.log(result.data.data);
-      setTicket(result.data.data);
-      setListTicket(result.data.data);
-    })
-    .catch((error) => console.log(error));
-  }, []);
-  const totalTicket = Ticket.length;
-  // const statusTicket = ListTicket.activity.id;
-  console.log(ListTicket)
-  
-  
+
+  // K A T E G O R I
   const [Kategori, setKategori,] = useState([]);
-  useEffect(() => {
-    const token = sessionStorage.getItem("jwttoken");
-     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/category', { headers: {"Authorization" : `Bearer ${token}`} })
-      .then((result) => {
-        console.log(result.data.data);
-        setKategori(result.data.data);
-      })
-      .catch((error) => console.log(error));
-  }, []);
 
   // D R I V E R
   const [Driver, setDriver,] = useState([]);
   const [DriverList, setDriverList] = useState([]);
+  
+  // L I S T  D R I V E R
+  const [ListDriver, setListDriver,] = useState([]);
+
   useEffect(() => {
     const token = sessionStorage.getItem("jwttoken");
+    axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
+    .then((result) => {
+      // console.log(result.data.data);
+      setTicket(result.data.data);
+      setListTicket(result.data.data);
+    })
+    .catch((error) => console.log(error));
+
+    axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/category', { headers: {"Authorization" : `Bearer ${token}`} })
+     .then((result) => {
+       // console.log(result.data.data);
+       setKategori(result.data.data);
+     })
+     .catch((error) => console.log(error));
+
      axios.get('https://apipatra.spero-lab.id/api/dashboard/driver', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data);
+        // console.log(result.data.data);
         setDriver(result.data.data);
         setDriverList(result.data.data);
       })
       .catch((error) => console.log(error));
+      
+     axios.get('https://apipatra.spero-lab.id/api/dashboard/driver/log-today', { headers: {"Authorization" : `Bearer ${token}`} })
+      .then((result) => {
+        // console.log('DATA DRIVERRRRRR', result.data.data[1]);
+        setListDriver(result.data.data[1]);
+      })
+      .catch((error) => console.log(error));
   }, []);
+  const totalTicket = Ticket.length;
+  // console.log('TICKETTTTTTTTTTTTTTTTT', Ticket)
+  let dataOpen = Ticket.filter(item => item.activity.name === 'open');
+  let dataProcess = Ticket.filter(item => item.activity.name === 'process');
+  let dataforwarding = Ticket.filter(item => item.activity.name === 'forwarding');
+  let datadone = Ticket.filter(item => item.activity.name === 'done');
+  let dataclosed = Ticket.filter(item => item.activity.name === 'closed');
+  let datareopen = Ticket.filter(item => item.activity.name === 'reopen');
+
   const totalDriver = Driver.count;
 
     return (
@@ -74,7 +87,6 @@ function Tracking ()  {
                 <div className='my-2 d-flex gap-2 align-items-center fwb'>
                   <FontAwesomeIcon icon={faCar} />
                   <p>All</p>
-                  {/* <p>({Ticket.data.length})</p> */}
                   <p>({totalTicket})</p>
                 </div>
                 {/* {Ticket.map((item, id) => (
@@ -107,56 +119,147 @@ function Tracking ()  {
                 id="noanim-tab-example"
                 className="mb-3 header-status"
               >
-                <Tab eventKey="all" title="All">
+                <Tab id='listTicket' eventKey="all" title="All">
                   <h3 className='text-blue'>Ticket</h3>
-                  <div className='foreach-ticket'>
-                    <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
-                      <div className='icon-ticket-desc text-lime'>
-                        <h1><FontAwesomeIcon icon={faCar} /></h1>
-                      </div>
-                      <div className='fdt-info'>
-                        <h3 className='text-blue'>Driver Jakarta</h3>
-                        <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-1 text-grey'>
-                          <p>11/09/2023</p>
-                          <p>21:18:57</p>
+                  {Ticket.map((item, id) => (
+                  <div key={id}>
+                    <div className='foreach-ticket'>
+                      <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
+                        <div className='icon-ticket-desc text-lime'>
+                          <h1><FontAwesomeIcon icon={faCar} /></h1>
                         </div>
-                        <h3 className='text-lime'>Open</h3>
+                        <div className='fdt-info'>
+                          <h3 className='text-blue'>{item.ticket_code}</h3>
+                          <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-1 text-grey'>
+                            <p>11/09/2023</p>
+                            <p>21:18:57</p>
+                          </div>
+                          <h3 style={{color:item.activity.color}}>{item.activity.name}</h3>
+                        </div>
                       </div>
                     </div>
                   </div>
+                  ))}
                 </Tab>
-                <Tab eventKey="open" title="Open">
+                <Tab id='listTicket' eventKey="open" title="Open">
                   <h3 className='text-blue'>Ticket</h3>
-                  <div className='foreach-ticket'>
-                    <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
-                      <div className='icon-ticket-desc text-lime'>
-                        <h1><FontAwesomeIcon icon={faCar} /></h1>
-                      </div>
-                      <div className='fdt-info'>
-                        <h3 className='text-blue'>Driver Jakarta</h3>
-                        <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-1 text-grey'>
-                          <p>11/09/2023</p>
-                          <p>21:18:57</p>
+                      {dataOpen.map((item, id) => (
+                        <div className='foreach-ticket' key={id}>
+                        <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
+                          <div className='icon-ticket-desc text-lime'>
+                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                          </div>
+                          <div className='fdt-info'>
+                            <h3 className='text-blue'>{item.ticket_code}</h3>
+                            <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-1 text-grey'>
+                              <p>11/09/2023</p>
+                              <p>21:18:57</p>
+                            </div>
+                            <h3 style={{color:item.activity.color}}>Open</h3>
+                          </div>
                         </div>
-                        <h3 className='text-lime'>Open</h3>
                       </div>
-                    </div>
-                  </div>
+                      ))}
                 </Tab>
-                <Tab eventKey="closed" title="Closed">
-                  Tab content for Profile
+                <Tab id='listTicket' eventKey="closed" title="Closed">
+                <h3 className='text-blue'>Ticket</h3>
+                      {dataclosed.map((item, id) => (
+                        <div className='foreach-ticket' key={id}>
+                        <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
+                          <div className='icon-ticket-desc text-lime'>
+                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                          </div>
+                          <div className='fdt-info'>
+                            <h3 className='text-blue'>{item.ticket_code}</h3>
+                            <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-1 text-grey'>
+                              <p>11/09/2023</p>
+                              <p>21:18:57</p>
+                            </div>
+                            <h3 style={{color:item.activity.color}}>Closed</h3>
+                          </div>
+                        </div>
+                      </div>
+                      ))}
                 </Tab>
-                <Tab eventKey="proses" title="Proses">
-                  Tab content for Contact
+                <Tab id='listTicket' eventKey="proses" title="Proses">
+                <h3 className='text-blue'>Ticket</h3>
+                      {dataProcess.map((item, id) => (
+                        <div className='foreach-ticket' key={id}>
+                        <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
+                          <div className='icon-ticket-desc text-lime'>
+                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                          </div>
+                          <div className='fdt-info'>
+                            <h3 className='text-blue'>{item.ticket_code}</h3>
+                            <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-1 text-grey'>
+                              <p>11/09/2023</p>
+                              <p>21:18:57</p>
+                            </div>
+                            <h3 style={{color:item.activity.color}}>Proses</h3>
+                          </div>
+                        </div>
+                      </div>
+                      ))}
                 </Tab>
-                <Tab eventKey="forwarding" title="Forwarding">
-                  Tab content for Contact
+                <Tab id='listTicket' eventKey="forwarding" title="Forwarding">
+                <h3 className='text-blue'>Ticket</h3>
+                      {dataforwarding.map((item, id) => (
+                        <div className='foreach-ticket' key={id}>
+                        <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
+                          <div className='icon-ticket-desc text-lime'>
+                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                          </div>
+                          <div className='fdt-info'>
+                            <h3 className='text-blue'>{item.ticket_code}</h3>
+                            <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-1 text-grey'>
+                              <p>11/09/2023</p>
+                              <p>21:18:57</p>
+                            </div>
+                            <h3 style={{color:item.activity.color}}>Forwarding</h3>
+                          </div>
+                        </div>
+                      </div>
+                      ))}
                 </Tab>
-                <Tab eventKey="done" title="Done">
-                  Tab content for Contact
+                <Tab id='listTicket' eventKey="done" title="Done">
+                <h3 className='text-blue'>Ticket</h3>
+                      {datadone.map((item, id) => (
+                        <div className='foreach-ticket' key={id}>
+                        <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
+                          <div className='icon-ticket-desc text-lime'>
+                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                          </div>
+                          <div className='fdt-info'>
+                            <h3 className='text-blue'>{item.ticket_code}</h3>
+                            <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-1 text-grey'>
+                              <p>11/09/2023</p>
+                              <p>21:18:57</p>
+                            </div>
+                            <h3 style={{color:item.activity.color}}>Done</h3>
+                          </div>
+                        </div>
+                      </div>
+                      ))}
                 </Tab>
-                <Tab eventKey="reopen" title="Re-Open">
-                  Tab content for Contact
+                <Tab id='listTicket' eventKey="reopen" title="Re-Open">
+                <h3 className='text-blue'>Ticket</h3>
+                      {datareopen.map((item, id) => (
+                        <div className='foreach-ticket' key={id}>
+                        <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
+                          <div className='icon-ticket-desc text-lime'>
+                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                          </div>
+                          <div className='fdt-info'>
+                            <h3 className='text-blue'>{item.ticket_code}</h3>
+                            <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-1 text-grey'>
+                              <p>11/09/2023</p>
+                              <p>21:18:57</p>
+                            </div>
+                            <h3 style={{color:item.activity.color}}>Re-Open</h3>
+                          </div>
+                        </div>
+                      </div>
+                      ))}
                 </Tab>
               </Tabs>
             </Tab>
@@ -186,22 +289,24 @@ function Tracking ()  {
               </div>
               <div className='driver-tracking'>
                 <h3 className='mb-3 text-blue'>Driver GPS</h3>
-                <div className='for-driver-tracking d-flex align-items-center gap-4 mt-3'>
-                  <img className='MotorDriver' src={MotorDriver} alt="MotorDriver" />
-                  <div className='fdt-info'>
-                    <h3 className='text-blue'>Driver Jakarta</h3>
-                    <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-2 text-grey'>
-                      <p>11/09/2023</p>
-                      <p>21:18:57</p>
-                    </div>
-                    <div className='online-speed d-flex align-items-center gap-3'>
-                      <div className='circle-status bg-lime'></div>
-                      <FontAwesomeIcon icon={faMotorcycle} />
-                      <FontAwesomeIcon icon={faSquareParking} />
-                      <FontAwesomeIcon icon={faWifi} />
+                {ListDriver.map((item, id) => (
+                  <div className='for-driver-tracking d-flex align-items-center gap-4 mt-3' key={id}>
+                    <img className='MotorDriver' src={MotorDriver} alt="MotorDriver" />
+                    <div className='fdt-info'>
+                      <h3 className='text-blue'>{item.id}</h3>
+                      <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-2 text-grey'>
+                        <p>11/09/2023</p>
+                        <p>21:18:57</p>
+                      </div>
+                      <div className='online-speed d-flex align-items-center gap-3'>
+                        <div className='circle-status bg-lime'></div>
+                        <FontAwesomeIcon icon={faMotorcycle} />
+                        <FontAwesomeIcon icon={faSquareParking} />
+                        <FontAwesomeIcon icon={faWifi} />
+                      </div>
                     </div>
                   </div>
-                </div>
+                ))}
               </div>
             </Tab>
           </Tabs>
