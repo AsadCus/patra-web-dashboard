@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import MarkerHelm from '../../public/Images/markerHelm.png';
 import Profile from '../../public/Images/MotorIcon.png';
 import Kendala from '../../public/Images/banmotor.jpg';
@@ -12,30 +12,56 @@ import {
   MarkerF,
   useLoadScript,
 } from "@react-google-maps/api";
+import axios from "axios";
 
 // import "./App.css";
 
-const markers = [
-  {
-    id: 1,
-    name: "Taman Sukatani",
-    position: { lat: -6.39850806754815, lng: 106.88613027971365 },
-  },
-  {
-    id: 2,
-    name: "Taman Merdeka",
-    position: { lat: -6.396625090723208, lng: 106.8366856932065 },
-  }
-];
+
 
 function App() {
-  const { isLoaded } = useLoadScript({
-    googleMapsApiKey: "AIzaSyBoIAb25f1-LUjLVkl6hRl8S_iBeaAEmxU"
+
+  let [ListTicket, SetListTicket,] = useState([]);
+  useEffect(() => {
+    let token = sessionStorage.getItem("jwttoken");
+    axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
+    .then((result) => {
+      console.log('DATA TICKETTTTTTT', result.data);
+      SetListTicket(result.data);
+    })
+    .catch((error) => console.log(error));
+  }, []);
+
+  let markers = ListTicket.map((item) => (
+    {
+      id: item.id,
+      position: { lat: item.detail_ticket.lat, lng: item.detail_ticket.long },
+      namapelapor: "Yayan Ruhyan",
+      company: "PT Patrajasa",
+      informasi: "Ban Meledak",
+      tanggal: "19-03-2023",
+    },
+  ));
+
+  console.log(markers)
+
+  // let markers = [
+  //   {
+  //     id: 1,
+  //     position: { lat: -6.39850806754815, lng: 106.88613027971365 },
+  //     namapelapor: "Yayan Ruhyan",
+  //     company: "PT Patrajasa",
+  //     informasi: "Ban Meledak",
+  //     tanggal: "19-03-2023",
+  //   },
+  // ];
+
+  let { isLoaded } = useLoadScript({
+    googleMapsApiKey: import.meta.env.VITE_PUBLIC_GOOGLE_MAPS_API_KEY
   });
 
-  const [activeMarker, setActiveMarker] = useState(null);
+  let [activeMarker, setActiveMarker] = useState(null);
 
-  const handleActiveMarker = (marker) => {
+  let handleActiveMarker = (marker) => {
     if (marker === activeMarker) {
       return;
     }
@@ -45,7 +71,6 @@ function App() {
   return (
     <Fragment>
       <div className="container">
-        {/* <h1 className="text-center">Vite + React | Google Map Markers</h1> */}
         <div style={{ height: "90vh", width: "100%" }}>
           {isLoaded ? (
             <GoogleMap
@@ -54,7 +79,7 @@ function App() {
               onClick={() => setActiveMarker(null)}
               mapContainerStyle={{ width: "100%", height: "90vh" }}
             >
-              {markers.map(({ id, name, position }) => (
+              {markers.map(({ id, position, namapelapor, company, informasi, tanggal }) => (
                 <MarkerF
                   key={id}
                   position={position}
@@ -62,6 +87,10 @@ function App() {
                   icon={{
                     url: MarkerHelm,
                   }}
+                  namapelapor={namapelapor}
+                  company={company}
+                  informasi={informasi}
+                  tanggal={tanggal}
                 >
                   {activeMarker === id ? (
                     <InfoWindowF onCloseClick={() => setActiveMarker(null)}>
@@ -71,7 +100,7 @@ function App() {
                             <div className="header-maps-image p-2">
                               <img className='Profile' height={'25px'} src={Profile} alt="Profile" />
                             </div>
-                            <h3 className="text-white">{name}</h3>
+                            <h3 className="text-white"></h3>
                           </div>
                           <div className="header-maps-right">
                             <div className="border-status-maps px-3 py-1">
@@ -96,20 +125,20 @@ function App() {
                             </thead>
                             <tbody>
                               <tr>
-                                <td colSpan={2}><h3>Nama</h3></td>
-                                <td><h3>: Jaha Mulyadi</h3></td>
+                                <td><h3>Nama</h3></td>
+                                <td colSpan={2}><h3>: {namapelapor}</h3></td>
                               </tr>
                               <tr>
-                                <td colSpan={2}><h3>Company</h3></td>
-                                <td><h3>: PT Patra Jasa</h3></td>
+                                <td><h3>Company</h3></td>
+                                <td colSpan={2}><h3>: {company}</h3></td>
                               </tr>
                               <tr>
-                                <td colSpan={2}><h3>Informasi</h3></td>
-                                <td><h3>: Kendaraan Terbalik</h3></td>
+                                <td><h3>Informasi</h3></td>
+                                <td colSpan={2}><h3>: {informasi}</h3></td>
                               </tr>
                               <tr>
-                                <td colSpan={2}><h3>Tanggal</h3></td>
-                                <td><h3>: Thursday 30 Juli 2023</h3></td>
+                                <td><h3>Tanggal</h3></td>
+                                <td colSpan={2}><h3>: {tanggal}</h3></td>
                               </tr>
                             </tbody>
                           </Table>

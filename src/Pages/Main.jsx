@@ -245,7 +245,7 @@ function Main ()  {
               </div>
               <div className='foreach-chart'>
                 <div className='chart-doughnut'>
-                <PieChartDone />
+                <PieChartDone  />
                 <FontAwesomeIcon className='icon-doughnut' icon={faArrowRightToBracket} />
                 </div>
                 <div className='circle-desc'>
