@@ -7,13 +7,17 @@ import { Bar } from "react-chartjs-2";
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 // import Table from 'react-bootstrap/Table';
-import Form from 'react-bootstrap/Form';
+// import Form from 'react-bootstrap/Form';
 
-import MultiAxisLineChart from '../Charts/MultiLineHari';
+import MultiLineChart from '../Charts/MultiLineHariTicket';
+import MultiLineChartBulan from '../Charts/MultiLineBulanTicket';
+import MultiLineChartPriorityHari from '../Charts/MultiLineHariTicketPriority';
+import MultiLineChartPriorityBulan from '../Charts/MultiLineBulanTicketPriority';
 
 
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+// import { Data } from '@react-google-maps/api';
 
 
 function Kategori ()  {
@@ -31,6 +35,7 @@ function Kategori ()  {
       })
       .catch((error) => console.log(error));
   }, []);
+  
     // D A T A   P E R H A R I
   useEffect(() => {
     const token = sessionStorage.getItem("jwttoken");
@@ -54,20 +59,14 @@ function Kategori ()  {
       .catch((error) => console.log(error));
   }, []);
 
-// console.log(data)
-
-//   {data.map((item, index) => (
-//     <div className='list-chart-top' key={index}>
-//     </div>
-// ))}
-//   var dataLabel = setdataPerHari
-  // console.log()
-
+  console.log('DATA PERHARI', data)
 
     // JQUERY HEADER DONUT
+    // data.map((material,index) => series: [28,32,26] );
   const chartData = {
     // series: [data[0].priority.low,data[0].priority.medium,data[0].priority.high],
-    series: [28,32,26],
+    series0: [28,32,26],
+    series1: [36,98,57],
   
     options: {
       chart: { type: "donut" },
@@ -106,19 +105,17 @@ function Kategori ()  {
     }
   };
 
-  // Sample data values
-//   const dataConsole = data;
-//   console.log(dataConsole)
-//   const dataChart = [data.priority.low, data.priority.medium, data.priority.high];
 
-//   // Generate dataChart labels using a variable
-//   const labels = dataChart.map((value, index) => `Data Point ${index + 1}: ${value}`);
+  const NamaKategori = data.map((item) => (
+    item.name
+  ));
+  const ValueKategori = data.map((item) => (
+    item.value
+  ));
 
-//   // ApexCharts options
-//   const options = {
-//     labels: labels,
-//   };
-  
+  console.log(ValueKategori)
+
+
     return (
       <div className='PageKategori px-5'>
         <div className='parent-chart-kategori'>
@@ -130,7 +127,7 @@ function Kategori ()  {
                 </div>
                 <div className='px-3 py-2 chart-multiple-kategori d-flex align-items-center mt-2'>
                     {/* <ReactApexChart options={options} series={series} type="donut" /> */}
-                    <ReactApexChart options={chartData.options} series={chartData.series} type="donut" />
+                    <ReactApexChart options={chartData.options} series={chartData.series1} type="donut" />
                     <div className='text-nowrap'>
                         <h2 className='text-blue'><span className='fwb'>{item.priority.low}</span> Low</h2>
                         <h2 className='text-lime'><span className='fwb'>{item.priority.medium}</span> Medium</h2>
@@ -149,7 +146,7 @@ function Kategori ()  {
                             // Label for bars
                             // label: "total count/value",
                             // Data or value of your each variable
-                            data: [
+                            data: [ 
                                 item.status.open,
                                 item.status.forwarding,
                                 item.status.process,
@@ -199,13 +196,13 @@ function Kategori ()  {
                     <Bar
                     data={{
                         // Name of the variables on x-axies for each bar
-                        labels: ["Kategori-1", "Kategori-2", "Kategori-3", "Kategori-4", "Kategori-5", "Kategori-6", "Kategori-7", "Kategori-8", "Kategori-9", "Kategori-10",],
+                        labels: NamaKategori,
                         datasets: [
                         {
                             // Label for bars
                             // label: "total count/value",
                             // Data or value of your each variable
-                            data: [210, 150, 150, 500, 450, 350, 300, 600, 260, 430],
+                            data: ValueKategori,
                             // Color of each bar
                             // backgroundColor: ["aqua", "green", "red", "yellow"],
                             backgroundColor: ["blue"],
@@ -244,34 +241,12 @@ function Kategori ()  {
             <Row>
             <Col sm={6}>
               <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
-                  <MultiAxisLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Priority Ticket Per Bulan</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
-                </div>
+                  <MultiLineChart/>
               </div>
               </Col>
-              <Col sm={6}>
+            <Col sm={6}>
               <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
-                  <MultiAxisLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Priority Ticket Per Bulan</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
-                </div>
+                  <MultiLineChartBulan/>
               </div>
               </Col>
               <Col sm={12} className='mt-3 total-laporan py-3 px-5' id='col-list-status'>
@@ -302,37 +277,15 @@ function Kategori ()  {
               </Col>
             </Row>
             <Row className='mt-4'>
-            <Col sm={6}>
-              <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
-                  <MultiAxisLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Priority Ticket Per Bulan</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
+              <Col sm={6}>
+                <div className='total-laporan-ticket'>
+                    <MultiLineChartPriorityHari/>
                 </div>
-              </div>
               </Col>
               <Col sm={6}>
-              <div className='total-laporan-ticket'>
-                <div className='multi-axis pt-4'>
-                  <MultiAxisLineChart/>
-                  <div className='title-multi-axis px-5'>
-                    <p>Grafik Priority Ticket Per Bulan</p>
-                    <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
-                      <option>Open this select menu</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </div>
+                <div className='total-laporan-ticket'>
+                    <MultiLineChartPriorityBulan/>
                 </div>
-              </div>
               </Col>
               <Col sm={12} className='mt-3 total-laporan py-3 px-5' id='col-list-status'>
                 <div className='list-status gap-1'>

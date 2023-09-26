@@ -99,8 +99,17 @@
     width: 25% !important;
 }
 
-
-
+table thead, table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+#page-ticket-bottom-tbody{
+    width: 100%;
+    display: block;
+    height: 70vh !important;
+    overflow-y: auto !important;
+}
 #page-ticket-bottom-thead{ 
     background-color: #1767B3 !important;
     color: white !important;

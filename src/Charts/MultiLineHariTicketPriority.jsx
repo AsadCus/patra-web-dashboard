@@ -15,6 +15,7 @@ const MultiAxisLineChart = () => {
      axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/daily', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
         console.log(result.data.data.days);
+        // console.log('DATAAAAAAAAA', result)
         setData(result.data.data.days);
       })
       .catch((error) => console.log(error));
@@ -40,7 +41,7 @@ const MultiAxisLineChart = () => {
   console.log('high  : ',high    );
   
   const options = {
-    colors : ['#1767B3', '#7AC241', '#EC2028', 'FFB800', '00F9F9', 'AA00E6'],
+    colors : ['#1767B3', '#7AC241', '#EC2028', '#FFB800', '#00F9F9', '#AA00E6'],
     stroke: {
       // curve: 'smooth',
       width: 3,
@@ -58,12 +59,6 @@ const MultiAxisLineChart = () => {
       {
         title: {
           text: 'Primary Y-Axis',
-        },
-      },
-      {
-        opposite: true,
-        title: {
-          text: 'Secondary Y-Axis',
         },
       },
     ],

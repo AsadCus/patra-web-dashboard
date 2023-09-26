@@ -51,16 +51,16 @@ function App() {
       <Navbar />
        <Routes>
         <Route path='/' element={<Login />}/>
-        <Route path='/Main' element={<Main />}/>
-        <Route path='/Tracking' element={<Tracking />}/>
-        <Route path='/Ticket' element={<Ticket />}/>
-        <Route path='/Kategori' element={<Kategori />}/>
-        <Route path='/Driver' element={<Driver />}/>
-        <Route path='/Teknisi' element={<Teknisi />}/>
-        <Route path='/Operator' element={<Operator />}/>
-        <Route path='/Report' element={<Report />}/>
+        <Route path='/main' element={<Main />}/>
+        <Route path='/tracking' element={<Tracking />}/>
+        <Route path='/ticket' element={<Ticket />}/>
+        <Route path='/kategori' element={<Kategori />}/>
+        <Route path='/driver' element={<Driver />}/>
+        <Route path='/teknisi' element={<Teknisi />}/>
+        <Route path='/operator' element={<Operator />}/>
+        <Route path='/report' element={<Report />}/>
 
-        <Route path='/Test' element={<Test />}/>
+        <Route path='/test' element={<Test />}/>
       </Routes>
       {/* create a button that is mapped to the function which retrieves the users location */}
       {/* <button onClick={getUserLocation}>Get User Location</button> */}
