@@ -29,10 +29,10 @@ function ColorSchemesExample() {
           <Nav className="me-auto list-navbar gap-3">
             {/* <Nav.Link href="#home">Home</Nav.Link>
             <Nav.Link href="#link">Link</Nav.Link> */}
-              <NavLink className='menu' activeClassName="active" to={'/Main'}>Main</NavLink>
-              <NavLink className='menu' activeClassName="active" to={'/Tracking'}>Tracking</NavLink>
-              <NavLink className='menu' activeClassName="active" to={'/Ticket'}>Ticket</NavLink>
-              <NavLink className='menu' activeClassName="active" to={'/Kategori'}>Kategori</NavLink>
+              <NavLink className='menu' activeClassName="active" to={'/main'}>Main</NavLink>
+              <NavLink className='menu' activeClassName="active" to={'/tracking'}>Tracking</NavLink>
+              <NavLink className='menu' activeClassName="active" to={'/ticket'}>Ticket</NavLink>
+              <NavLink className='menu' activeClassName="active" to={'/kategori'}>Kategori</NavLink>
               {/* <NavLink className='menu' activeClassName="active" to={'/Test'}>Test</NavLink> */}
               {/* <Link className='menu' to={'/Driver'}>Driver</Link>
               <Link className='menu' to={'/Teknisi'}>Teknisi</Link>

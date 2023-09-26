@@ -48,7 +48,7 @@ const MultiAxisLineChart = () => {
     
     
   const options = {
-    colors : ['#1767B3', '#7AC241', '#EC2028', 'FFB800', '00F9F9', 'AA00E6'],
+    colors : ['#1767B3', '#7AC241', '#EC2028', '#FFB800', '#00F9F9', '#AA00E6'],
     stroke: {
       curve: 'smooth',
       // width: 2
@@ -66,12 +66,6 @@ const MultiAxisLineChart = () => {
       {
         title: {
           text: 'Primary Y-Axis',
-        },
-      },
-      {
-        opposite: true,
-        title: {
-          text: 'Secondary Y-Axis',
         },
       },
     ],

@@ -683,7 +683,7 @@ function Ticket ()  {
             </Row>
           </div>
 
-          <div className='page-ticket-bottom mt-4'>
+          <div className='page-ticket-bottom my-4'>
           <Table responsive>
             <thead className='bg-blue w-100' id='page-ticket-bottom-thead'>
               <tr className='text-center'>
@@ -696,7 +696,7 @@ function Ticket ()  {
                 <th>Status</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id='page-ticket-bottom-tbody'>
               {ListTicket.map((item) => (
                 <tr className='text-center' key={item.id}>
                   <td>{item.id}</td>

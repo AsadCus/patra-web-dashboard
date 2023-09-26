@@ -20,7 +20,6 @@ import PieChartClosed from '../Charts/PieChartClosed';
 import MultiLineChart from '../Charts/MultiLineHari';
 import MultiLineChartBulan from '../Charts/MultiLineBulan';
 
-// import AutoRefreshPage from '../Pages/AutoRefresh';
 
 // Font Awesome
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -100,12 +99,13 @@ function Main ()  {
       .catch((error) => console.log(error));
   }, []);
 
+  // console.log('DATA OPEN', open.value)
+
 
 
 
     return (    
       <div className='PageMain px-5'>
-        {/* <AutoRefreshPage /> */}
          <div id='row-main'>
           <div className='grid-top-main py-3 px-2'>
             <div className='total-laporan p-3'>
@@ -184,19 +184,19 @@ function Main ()  {
               <div className='header-tl d-flex align-items-center gap-1 py-2' id='total-teknisi'>
                 <img className='TotalTeknisi' src={TotalTeknisi} alt="TotalTeknisi" />
                 <div className='htl-desc'>
-                  <h3 className='mb-0'>2345</h3>
-                  <p className='mb-0'>Customer</p>
+                  <h3 className='mb-0'>{posts.total_ticket}</h3>
+                  <p className='mb-0'>Ticket</p>
                 </div>
               </div>
               <div className='laporan text-center d-flex justify-content-center gap-3 mt-3'>
                 <div className='px-1 '>
-                  <p>Aktif</p>
-                  <h2 className='text-lime'>546</h2>
+                  <p>Open</p>
+                  <h2 className='text-lime'>{open.value}</h2>
                 </div>
                 <div className="vl"></div>
                 <div className='px-1 '>
-                  <p>Tidak Aktif</p>
-                  <h2 className='text-lime'>546</h2>
+                  <p>Close</p>
+                  <h2 className='text-lime'>{Close.value}</h2>
                 </div>
               </div>
             </div>
@@ -644,7 +644,7 @@ function Main ()  {
           <div className='grid-top-main py-3 px-2'>
             <div className='total-laporan p-3'>
               <div className='header-main-bottom py-3 bg-orange fw-bold mb-2'>
-                <p className='md'>Customer</p>
+                <p className='md'>Ticket</p>
                 <p className='md text-center'>Date</p>
               </div>
               <ol className='list-detail'>

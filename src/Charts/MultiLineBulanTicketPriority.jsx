@@ -36,7 +36,7 @@ const MultiAxisLineChart = () => {
     
     
   const options = {
-    colors : ['#1767B3', '#7AC241', '#EC2028', 'FFB800', '00F9F9', 'AA00E6'],
+    colors : ['#1767B3', '#7AC241', '#EC2028', '#FFB800', '#00F9F9', '#AA00E6'],
     stroke: {
       curve: 'smooth',
       // width: 2
@@ -54,12 +54,6 @@ const MultiAxisLineChart = () => {
       {
         title: {
           text: 'Primary Y-Axis',
-        },
-      },
-      {
-        opposite: true,
-        title: {
-          text: 'Secondary Y-Axis',
         },
       },
     ],
@@ -90,7 +84,7 @@ const MultiAxisLineChart = () => {
     <div className="multi-axis pt-4">
       <ReactApexChart options={options} series={series} type="line" height={250} />
       <div className='title-multi-axis px-5'>
-                    <p>Grafik Status Ticket Per Bulan</p>
+                    <p>Grafik Priority Ticket Per Bulan</p>
                     <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
                       <option>Open this select menu</option>
                       <option value="Januari">Januari</option>
