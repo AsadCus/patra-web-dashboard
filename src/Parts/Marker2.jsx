@@ -20,29 +20,53 @@ import axios from "axios";
 
 function App() {
 
+  function getRandomFloat(min, max, decimals) {
+    const str = (Math.random() * (max - min) + min).toFixed(
+      decimals,
+    );
+  
+    return parseFloat(str);
+  }
+
   let [ListTicket, SetListTicket,] = useState([]);
+  let [Markers, SetMarkers,] = useState([]);
+  let markers = [];
   useEffect(() => {
     let token = sessionStorage.getItem("jwttoken");
     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
     .then((result) => {
-      console.log('DATA TICKETTTTTTT', result.data);
-      SetListTicket(result.data);
+      console.log('DATA TICKETTTTTTT', result.data.data);
+      SetListTicket(result.data.data);
+      for (let index = 0; index < result.data.data.length; index++) {
+        if (result.data.data[index].detail_ticket !== null) {
+          console.log('wooooo', result.data.data.length)
+          let latData = (result.data.data[index].detail_ticket.lat === null ? getRandomFloat(-6, -7, 15) : result.data.data[index].detail_ticket.lat)
+          let longData = (result.data.data[index].detail_ticket.long === null ? getRandomFloat(106.1, 106.3, 15) : result.data.data[index].detail_ticket.long)
+          markers[index] = 
+          {
+            id: result.data.data[index].id,
+            position: { lat: parseFloat(latData), lng: parseFloat(longData) },
+            namapelapor: "Yayan Ruhyan",
+            company: "PT Patrajasa",
+            informasi: "Ban Meledak",
+            tanggal: "19-03-2023",
+          }
+        }
+      }
+      SetMarkers(markers)
     })
     .catch((error) => console.log(error));
   }, []);
 
-  let markers = ListTicket.map((item) => (
-    {
-      id: item.id,
-      position: { lat: item.detail_ticket.lat, lng: item.detail_ticket.long },
-      namapelapor: "Yayan Ruhyan",
-      company: "PT Patrajasa",
-      informasi: "Ban Meledak",
-      tanggal: "19-03-2023",
-    },
-  ));
+  function getRandomFloat(min, max, decimals) {
+  const str = (Math.random() * (max - min) + min).toFixed(
+    decimals,
+  );
 
-  console.log(markers)
+  return parseFloat(str);
+}
+  
+  console.log('wwww', Markers);
 
   // let markers = [
   //   {
@@ -79,7 +103,7 @@ function App() {
               onClick={() => setActiveMarker(null)}
               mapContainerStyle={{ width: "100%", height: "90vh" }}
             >
-              {markers.map(({ id, position, namapelapor, company, informasi, tanggal }) => (
+              {Markers.map(({ id, position, namapelapor, company, informasi, tanggal }) => (
                 <MarkerF
                   key={id}
                   position={position}
