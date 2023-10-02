@@ -6,7 +6,7 @@ import './App.css'
 
 import Navbar from './Parts/Navbar';
 import Login from './Pages/Login';
-import Main from './Pages/Main';
+import Main from './Pages/MainNew';
 import Tracking from './Pages/Tracking';
 import Ticket from './Pages/Ticket';
 import Kategori from './Pages/Kategori';

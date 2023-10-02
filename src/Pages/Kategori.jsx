@@ -30,7 +30,7 @@ function Kategori ()  {
     const token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/category', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data);
+        console.log('KATEGORIIIIIIIIIIIIIIIIIIIIIIIIIII',result.data.data);
         setdata(result.data.data);
       })
       .catch((error) => console.log(error));
@@ -65,7 +65,7 @@ function Kategori ()  {
     // data.map((material,index) => series: [28,32,26] );
   const chartData = {
     // series: [data[0].priority.low,data[0].priority.medium,data[0].priority.high],
-    series0: [28,32,26],
+    // series0: [28,32,26],
     series1: [36,98,57],
   
     options: {
@@ -191,7 +191,7 @@ function Kategori ()  {
         </div>
 
         <div className='chart-middle-kategori mt-4'>
-            <div className='list-chart-top'>
+            <div className='list-chart-top' id='middle-chart-list'>
             <div className='px-3 py-2 '>
                     <Bar
                     data={{

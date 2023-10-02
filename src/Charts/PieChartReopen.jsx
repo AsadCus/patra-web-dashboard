@@ -25,7 +25,7 @@ const DoughnutChartWithIcon = () => {
     //   labels: ['Label 1', 'Label 2', 'Label 3'],
       datasets: [
         {
-          data: [ChartExternal.value, Allreopen],
+          data: [ChartExternal, Allreopen],
           // data: [76, 86],
           backgroundColor: ['blue', 'white'],
           borderColor: ['blue'],

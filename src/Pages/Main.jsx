@@ -2,7 +2,7 @@ import Row from 'react-bootstrap/Row';
 
 // import { componentDidMount } from "react"
 import Col from 'react-bootstrap/Col';
-import Table from 'react-bootstrap/Table';
+// import Table from 'react-bootstrap/Table';
 import '../Css/Pages/Main.css';
 import '../Css/Font.css'; 
 
@@ -57,7 +57,7 @@ function Main ()  {
     const token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/ticket/summary', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        // console.log(result.data.data);
+        console.log('DATAAAAAAAAAAAAAAAAA', result.data.data);
         setPosts(result.data.data);
         setPriority(result.data.data.total_priority);
         setOpen(result.data.data.status.open);
@@ -69,9 +69,15 @@ function Main ()  {
       })
       .catch((error) => console.log(error));
 
+     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
+      .then((result) => {
+        // console.log('DATAAAAAAAAAAAAAAAAA', result.data.data);
+      })
+      .catch((error) => console.log(error));
+
       axios.get('https://apipatra.spero-lab.id/api/dashboard/driver', { headers: {"Authorization" : `Bearer ${token}`} })
        .then((result) => {
-        //  console.log('DRIVERRRRRR',result.data.data);
+         console.log('DRIVERRRRRR',result.data.data);
          setDriver(result.data.data);
          setDriverList(result.data.data.drivers)
          console.log(setDriverList);
@@ -143,12 +149,12 @@ function Main ()  {
               <div className='laporan text-center d-flex justify-content-center gap-3 mt-3'>
                 <div className='px-1 '>
                   <p>Online</p>
-                  <h2 className='text-lime'>546</h2>
+                  <h2 className='text-lime'>3</h2>
                 </div>
                 <div className="vl"></div>
                 <div className='px-1 '>
                   <p>Offline</p>
-                  <h2 className='text-lime'>546</h2>
+                  <h2 className='text-lime'>0</h2>
                 </div>
               </div>
             </div>
@@ -165,12 +171,12 @@ function Main ()  {
               <div className='laporan text-center d-flex justify-content-center gap-3 mt-3'>
                 <div className='px-1 '>
                   <p>Online</p>
-                  <h2 className='text-lime'>546</h2>
+                  <h2 className='text-lime'>3</h2>
                 </div>
                 <div className="vl"></div>
                 <div className='px-1 '>
                   <p>Offline</p>
-                  <h2 className='text-lime'>546</h2>
+                  <h2 className='text-lime'>0</h2>
                 </div>
               </div>
             </div>

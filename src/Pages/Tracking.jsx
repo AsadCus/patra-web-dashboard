@@ -11,7 +11,7 @@ import MotorDriver from '../../public/Images/motor-driver.png';
 
 // import Maps from '../Parts/Maps'
 import Maps from '../Parts/Marker2'
-import { forwardRef, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
 // import Maps from '../Parts/Marker2'
 
@@ -21,6 +21,7 @@ function Tracking ()  {
   // T I C K E T
   const [Ticket, setTicket,] = useState([]);
   const [ListTicket, setListTicket,] = useState([]);
+  const [Svg, setSvg,] = useState([]);
 
   // K A T E G O R I
   const [Kategori, setKategori,] = useState([]);
@@ -36,31 +37,32 @@ function Tracking ()  {
     const token = sessionStorage.getItem("jwttoken");
     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
     .then((result) => {
-      // console.log(result.data.data);
+      console.log('TICKETT WOIIIIIIIIIII', result.data.data);
       setTicket(result.data.data);
       setListTicket(result.data.data);
+      setSvg(result.data.data);
     })
     .catch((error) => console.log(error));
 
     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/category', { headers: {"Authorization" : `Bearer ${token}`} })
      .then((result) => {
-       // console.log(result.data.data);
+       console.log('KATEGORIIIIII', result.data.data);
        setKategori(result.data.data);
      })
      .catch((error) => console.log(error));
 
      axios.get('https://apipatra.spero-lab.id/api/dashboard/driver', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        // console.log(result.data.data);
+        console.log('driverrrrrrrrrrrrrrrrrrrrrrrrrrrrr', result.data.data);
         setDriver(result.data.data);
-        setDriverList(result.data.data);
+        setDriverList(result.data.data.drivers);
       })
       .catch((error) => console.log(error));
       
      axios.get('https://apipatra.spero-lab.id/api/dashboard/driver/log-today', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        // console.log('DATA DRIVERRRRRR', result.data.data[1]);
-        setListDriver(result.data.data[1]);
+        // console.log('DATA DRIVERRRRRR', result.data.data);
+        setListDriver(result.data.data);
       })
       .catch((error) => console.log(error));
   }, []);
@@ -74,6 +76,9 @@ function Tracking ()  {
   let datareopen = Ticket.filter(item => item.activity.name === 'reopen');
 
   const totalDriver = Driver.count;
+
+  // let listDriverShow = DriverList.drivers;
+  // console.log('SHOWWWWWWWWWWWWWWWWW', listDriverShow)
 
     return (
       <div className='PageTracking '>
@@ -126,7 +131,10 @@ function Tracking ()  {
                     <div className='foreach-ticket'>
                       <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
                         <div className='icon-ticket-desc text-lime'>
-                          <h1><FontAwesomeIcon icon={faCar} /></h1>
+                          {/* <h1><FontAwesomeIcon icon={faCar} /></h1> */}
+                          {/* {item.category.icon_url} */}
+                           <h1 dangerouslySetInnerHTML={{ __html: item.category.icon_url }} />
+                          {/* dangerouslySetInnerHTML={{ __html: item.category.icon_url }}  */}
                         </div>
                         <div className='fdt-info'>
                           <h3 className='text-blue'>{item.ticket_code}</h3>
@@ -147,7 +155,8 @@ function Tracking ()  {
                         <div className='foreach-ticket' key={id}>
                         <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
                           <div className='icon-ticket-desc text-lime'>
-                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                            {/* <h1><FontAwesomeIcon icon={faCar} /></h1> */}
+                            <h1 dangerouslySetInnerHTML={{ __html: item.category.icon_url }} />
                           </div>
                           <div className='fdt-info'>
                             <h3 className='text-blue'>{item.ticket_code}</h3>
@@ -167,7 +176,8 @@ function Tracking ()  {
                         <div className='foreach-ticket' key={id}>
                         <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
                           <div className='icon-ticket-desc text-lime'>
-                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                            {/* <h1><FontAwesomeIcon icon={faCar} /></h1> */}
+                            <h1 dangerouslySetInnerHTML={{ __html: item.category.icon_url }} />
                           </div>
                           <div className='fdt-info'>
                             <h3 className='text-blue'>{item.ticket_code}</h3>
@@ -187,7 +197,8 @@ function Tracking ()  {
                         <div className='foreach-ticket' key={id}>
                         <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
                           <div className='icon-ticket-desc text-lime'>
-                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                            {/* <h1><FontAwesomeIcon icon={faCar} /></h1> */}
+                            <h1 dangerouslySetInnerHTML={{ __html: item.category.icon_url }} />
                           </div>
                           <div className='fdt-info'>
                             <h3 className='text-blue'>{item.ticket_code}</h3>
@@ -207,7 +218,8 @@ function Tracking ()  {
                         <div className='foreach-ticket' key={id}>
                         <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
                           <div className='icon-ticket-desc text-lime'>
-                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                            {/* <h1><FontAwesomeIcon icon={faCar} /></h1> */}
+                            <h1 dangerouslySetInnerHTML={{ __html: item.category.icon_url }} />
                           </div>
                           <div className='fdt-info'>
                             <h3 className='text-blue'>{item.ticket_code}</h3>
@@ -227,7 +239,8 @@ function Tracking ()  {
                         <div className='foreach-ticket' key={id}>
                         <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
                           <div className='icon-ticket-desc text-lime'>
-                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                            {/* <h1><FontAwesomeIcon icon={faCar} /></h1> */}
+                            <h1 dangerouslySetInnerHTML={{ __html: item.category.icon_url }} />
                           </div>
                           <div className='fdt-info'>
                             <h3 className='text-blue'>{item.ticket_code}</h3>
@@ -247,7 +260,8 @@ function Tracking ()  {
                         <div className='foreach-ticket' key={id}>
                         <div className='ticket-desc d-flex align-items-start gap-4 mt-3'>
                           <div className='icon-ticket-desc text-lime'>
-                            <h1><FontAwesomeIcon icon={faCar} /></h1>
+                            {/* <h1><FontAwesomeIcon icon={faCar} /></h1> */}
+                            <h1 dangerouslySetInnerHTML={{ __html: item.category.icon_url }} />
                           </div>
                           <div className='fdt-info'>
                             <h3 className='text-blue'>{item.ticket_code}</h3>
@@ -272,12 +286,12 @@ function Tracking ()  {
                 <div className='my-2 d-flex gap-2 align-items-center'>
                   <div className='circle-status bg-lime'></div>
                   <p>Online</p>
-                  <p>(1234)</p>
+                  <p>(3)</p>
                 </div>
                 <div className='my-2 d-flex gap-2 align-items-center'>
                   <div className='circle-status bg-red'></div>
                   <p>Offline</p>
-                  <p>(2345)</p>
+                  <p>(0)</p>
                 </div>
               </div>
               <div className="search my-4">
@@ -289,14 +303,13 @@ function Tracking ()  {
               </div>
               <div className='driver-tracking'>
                 <h3 className='mb-3 text-blue'>Driver GPS</h3>
-                {ListDriver.map((item, id) => (
+                {DriverList.map((item, id) => (
                   <div className='for-driver-tracking d-flex align-items-center gap-4 mt-3' key={id}>
                     <img className='MotorDriver' src={MotorDriver} alt="MotorDriver" />
                     <div className='fdt-info'>
-                      <h3 className='text-blue'>{item.id}</h3>
+                      <h3 className='text-blue'>{item.name}</h3>
                       <div className='tgl-waktu d-flex align-items-center justify-content-between gap-3 mb-2 text-grey'>
-                        <p>11/09/2023</p>
-                        <p>21:18:57</p>
+                        <p>{item.created_at}</p>
                       </div>
                       <div className='online-speed d-flex align-items-center gap-3'>
                         <div className='circle-status bg-lime'></div>

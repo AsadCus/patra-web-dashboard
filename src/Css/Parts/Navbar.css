@@ -13,7 +13,7 @@
     display: flex;
     align-items: center;
     width: 100%;
-}
+}   
 .list-navbar{
     display: flex !important;
     justify-content: center;
@@ -45,4 +45,15 @@
 .Nav-Profile p{
     color: black !important;
     text-wrap: nowrap;
+}
+
+
+
+.button-logout button{
+    border: none !important;
+    /* text-align: center !important; */
+}
+.button-logout .d-flex{
+    width: 100% !important; 
+
 }

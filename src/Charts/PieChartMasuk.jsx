@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
-import axios from 'axios';
+import axios, { all } from 'axios';
 import { useState } from 'react';
 
 
@@ -19,6 +19,8 @@ let DoughnutChartWithIcon = () => {
       })
       .catch((error) => console.log(error));
 
+      console.log('ALLLLLLLLL', AllOpen)
+
       // console.log('')
       // console.log('WOIIIIIIIIIIIIIII', ChartExternal.value)
 
@@ -27,7 +29,7 @@ let DoughnutChartWithIcon = () => {
     //   labels: ['Label 1', 'Label 2', 'Label 3'],
       datasets: [
         {
-          data: [parseInt(ChartExternal.value), parseInt(AllOpen)],
+          data: [ChartExternal, AllOpen],
           // data: [76, 86],
           backgroundColor: ['blue', 'white'],
           borderColor: ['blue'],

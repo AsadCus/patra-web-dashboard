@@ -87,18 +87,9 @@ const MultiAxisLineChart = () => {
                     <p>Grafik Priority Ticket Per Bulan</p>
                     <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
                       <option>Open this select menu</option>
-                      <option value="Januari">Januari</option>
-                      <option value="Februari">Februari</option>
-                      <option value="Maret">Maret</option>
-                      <option value="April">April</option>
-                      <option value="Mei">Mei</option>
-                      <option value="Juni">Juni</option>
-                      <option value="Juli">Juli</option>
-                      <option value="Agustus">Agustus</option>
-                      <option value="September">September</option>
-                      <option value="Oktober">Oktober</option>
-                      <option value="November">November</option>
-                      <option value="Desember">Desember</option>
+                      <option value="2021">2021</option>
+                      <option value="2022">2022</option>
+                      <option value="2023">2023</option>
                     </Form.Select>
                   </div>
     </div>

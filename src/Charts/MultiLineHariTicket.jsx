@@ -28,7 +28,7 @@ const MultiAxisLineChart = () => {
     // }
   // console.log('Data Terbaru', Data);
   let closed = [];
-  let deleted = [];
+  // let deleted = [];
   let done = [];
   let forwarding = [];
   let open = [];
@@ -36,7 +36,7 @@ const MultiAxisLineChart = () => {
   let reopen = [];
   Data.map((el) => {
     closed.push(el.status[4].value);
-    deleted.push(el.status[6].value);
+    // deleted.push(el.status[6].value);
     done.push(el.status[3].value);
     forwarding.push(el.status[1].value);
     open.push(el.status[0].value);

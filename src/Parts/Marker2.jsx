@@ -30,7 +30,10 @@ function App() {
 
   let [ListTicket, SetListTicket,] = useState([]);
   let [Markers, SetMarkers,] = useState([]);
+  let [ListDriver, SetListDriver,] = useState([]);
+  let [Driver, setDriver,] = useState([]);
   let markers = [];
+  let markersDriver = [];
   useEffect(() => {
     let token = sessionStorage.getItem("jwttoken");
     axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket', { headers: {"Authorization" : `Bearer ${token}`} })
@@ -57,6 +60,30 @@ function App() {
       SetMarkers(markers)
     })
     .catch((error) => console.log(error));
+
+   
+    axios.get('https://apipatra.spero-lab.id/api/dashboard/driver/log-today', { headers: {"Authorization" : `Bearer ${token}`} })
+    .then((result) => {
+      console.log('DRIVERRRRR',result.data.data);
+      SetListDriver('DRIVERRRRR',result.data);
+      // for (let index = 0; index < result.data.data.length; index++) {
+      //   if (result.data.data[index].detail_ticket !== null) {
+      //     let latData = (result.data.data[index].detail_ticket.lat === null ? getRandomFloat(-6, -7, 15) : result.data.data[index].detail_ticket.lat)
+      //     let longData = (result.data.data[index].detail_ticket.long === null ? getRandomFloat(106.1, 106.3, 15) : result.data.data[index].detail_ticket.long)
+      //     markersDriver[index] = 
+      //     {
+      //       id: result.data.data[index].id,
+      //       position: { lat: parseFloat(latData), lng: parseFloat(longData) },
+      //       ticketcode: result.data.data[index].ticket_code,
+      //       proses: result.data.data[index].activity.name,
+      //       informasi: result.data.data[index].detail_ticket.content,
+      //       color: result.data.data[index].activity.color,
+      //       tanggal: "19-03-2023",
+      //     }
+      //   }
+      // }
+      setDriver(markersDriver)
+    })
   }, []);
 
   function getRandomFloat(min, max, decimals) {

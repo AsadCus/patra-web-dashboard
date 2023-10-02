@@ -23,7 +23,7 @@ const MultiAxisLineChart = () => {
     // console.log('data bulanan', DataPerBulan)
 
     let closed = [];
-    let deleted = [];
+    // let deleted = [];
     let done = [];
     let forwarding = [];
     let open = [];
@@ -31,7 +31,7 @@ const MultiAxisLineChart = () => {
     let reopen = [];
     DataPerBulan.map((el) => {
       closed.push(el.status[4].value);
-      deleted.push(el.status[6].value);
+      // deleted.push(el.status[6].value);
       done.push(el.status[3].value);
       forwarding.push(el.status[1].value);
       open.push(el.status[0].value);
@@ -117,18 +117,9 @@ const MultiAxisLineChart = () => {
                     <p>Grafik Status Ticket Per Bulan</p>
                     <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
                       <option>Open this select menu</option>
-                      <option value="Januari">Januari</option>
-                      <option value="Februari">Februari</option>
-                      <option value="Maret">Maret</option>
-                      <option value="April">April</option>
-                      <option value="Mei">Mei</option>
-                      <option value="Juni">Juni</option>
-                      <option value="Juli">Juli</option>
-                      <option value="Agustus">Agustus</option>
-                      <option value="September">September</option>
-                      <option value="Oktober">Oktober</option>
-                      <option value="November">November</option>
-                      <option value="Desember">Desember</option>
+                      <option value="2021">2021</option>
+                      <option value="2022">2022</option>
+                      <option value="2023">2023</option>
                     </Form.Select>
                   </div>
     </div>
