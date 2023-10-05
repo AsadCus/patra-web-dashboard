@@ -5,6 +5,9 @@
 .PageMain{
   margin-top: 4.5rem;
 }
+.PageMainNew{
+  margin-top: 4.5rem;
+}
 .PageTracking{
   margin-top: 4.5rem;
 }
@@ -37,7 +40,7 @@
     background-color: #1767B3;
   }
   .bg-lime{
-    background-color: #7AC241;
+    background-color: #7AC241 !important;
   }
   .bg-red{
     background-color: #EC2028;

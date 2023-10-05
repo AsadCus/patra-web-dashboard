@@ -14,16 +14,16 @@ const MultiAxisLineChart = () => {
     const token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/monthly', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data.months);
+        // console.log(result.data.data.months);
         setDataPerBulan(result.data.data.months);
       })
       .catch((error) => console.log(error));
     }, []);
 
-    console.log('data bulanan', DataPerBulan)
+    // console.log('data bulanan', DataPerBulan)
 
     let closed = [];
-    let deleted = [];
+    // let deleted = [];
     let done = [];
     let forwarding = [];
     let open = [];
@@ -31,20 +31,20 @@ const MultiAxisLineChart = () => {
     let reopen = [];
     DataPerBulan.map((el) => {
       closed.push(el.status[4].value);
-      deleted.push(el.status[6].value);
+      // deleted.push(el.status[6].value);
       done.push(el.status[3].value);
       forwarding.push(el.status[1].value);
       open.push(el.status[0].value);
       process.push(el.status[2].value);
       reopen.push(el.status[5].value);
     });
-    console.log('close : ',closed);
-    console.log('delete : ', deleted);
-    console.log('done : ',done);
-    console.log('forwarding : ',forwarding);
-    console.log('open : ',open);
-    console.log('process : ',process);
-    console.log('reopen : ',reopen);
+    // console.log('close : ',closed);
+    // console.log('delete : ', deleted);
+    // console.log('done : ',done);
+    // console.log('forwarding : ',forwarding);
+    // console.log('open : ',open);
+    // console.log('process : ',process);
+    // console.log('reopen : ',reopen);
     
     
   const options = {
@@ -117,18 +117,9 @@ const MultiAxisLineChart = () => {
                     <p>Grafik Status Ticket Per Bulan</p>
                     <Form.Select size="sm" aria-label="Default select example" className='select-multi-axis text-white'>
                       <option>Open this select menu</option>
-                      <option value="Januari">Januari</option>
-                      <option value="Februari">Februari</option>
-                      <option value="Maret">Maret</option>
-                      <option value="April">April</option>
-                      <option value="Mei">Mei</option>
-                      <option value="Juni">Juni</option>
-                      <option value="Juli">Juli</option>
-                      <option value="Agustus">Agustus</option>
-                      <option value="September">September</option>
-                      <option value="Oktober">Oktober</option>
-                      <option value="November">November</option>
-                      <option value="Desember">Desember</option>
+                      <option value="2021">2021</option>
+                      <option value="2022">2022</option>
+                      <option value="2023">2023</option>
                     </Form.Select>
                   </div>
     </div>

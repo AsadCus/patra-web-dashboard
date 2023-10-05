@@ -386,7 +386,7 @@ function Ticket ()  {
               <div className='ticket-header-top'>
                 {/* <Chart options={options} series={series} type="pie" width="380" /> */}
                 <div className='chart-multiple'>
-                {TotalMasuk > 1 ? (
+                {TotalMasuk > 0 ? (
                   <ReactApexChart
                   options={chartMasuk.options}
                   series={chartMasuk.series}
@@ -423,7 +423,7 @@ function Ticket ()  {
               <div className='ticket-header-top'>
                 {/* <Chart options={options} series={series} type="pie" width="380" /> */}
                 <div className='chart-multiple'>
-                {TotalForward > 1 ? (
+                {TotalForward > 0 ? (
                   <ReactApexChart
                   options={chartForward.options}
                   series={chartForward.series}
@@ -462,7 +462,7 @@ function Ticket ()  {
               <div className='ticket-header-top'>
                 {/* <Chart options={options} series={series} type="pie" width="380" /> */}
                 <div className='chart-multiple'>
-                {TotalProcess > 1 ? (
+                {TotalProcess > 0 ? (
                   <ReactApexChart
                   options={chartProcess.options}
                   series={chartProcess.series}
@@ -501,7 +501,7 @@ function Ticket ()  {
               <div className='ticket-header-top'>
                 {/* <Chart options={options} series={series} type="pie" width="380" /> */}
                 <div className='chart-multiple'>
-                {TotalReopen > 1 ? (
+                {TotalReopen > 0 ? (
                   <ReactApexChart
                   options={chartReopen.options}
                   series={chartReopen.series}
@@ -540,7 +540,7 @@ function Ticket ()  {
               <div className='ticket-header-top'>
                 {/* <Chart options={options} series={series} type="pie" width="380" /> */}
                 <div className='chart-multiple'>
-                  {TotalDone > 1 ? (
+                  {TotalDone > 0 ? (
                   <ReactApexChart
                   options={chartDone.options}
                   series={chartDone.series}
@@ -579,7 +579,7 @@ function Ticket ()  {
               <div className='ticket-header-top'>
                 {/* <Chart options={options} series={series} type="pie" width="380" /> */}
                 <div className='chart-multiple'>
-                  {TotalClose > 1 ? (
+                  {TotalClose > 0 ? (
                   <ReactApexChart
                   options={chartClose.options}
                   series={chartClose.series}

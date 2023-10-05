@@ -14,8 +14,7 @@ const MultiAxisLineChart = () => {
     const token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/dashboard/ticket/daily', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data.days);
-        // console.log('DATAAAAAAAAA', result)
+        // console.log(result.data.data.days);
         setData(result.data.data.days);
       })
       .catch((error) => console.log(error));
@@ -27,7 +26,7 @@ const MultiAxisLineChart = () => {
     //       return index + 1;
     //   })
     // }
-  console.log('Data Terbaru', Data);
+  // console.log('Data Terbaru', Data);
   let low = [];
   let medium = [];
   let high = [];
@@ -36,9 +35,9 @@ const MultiAxisLineChart = () => {
     medium.push(el.priority[1].value);
     high.push(el.priority[2].value);
   });
-  console.log('low : ',low);
-  console.log('medium : ', medium);
-  console.log('high  : ',high    );
+  // console.log('low : ',low);
+  // console.log('medium : ', medium);
+  // console.log('high  : ',high    );
   
   const options = {
     colors : ['#1767B3', '#7AC241', '#EC2028', '#FFB800', '#00F9F9', '#AA00E6'],

@@ -1,4 +1,10 @@
 // import React from 'react';
+import '../Css/Parts/Navbar.css';
+
+// Font Awesome
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faRightFromBracket} from '@fortawesome/free-solid-svg-icons';
+
 
 function App() {
   const handleLogout = () => {
@@ -12,8 +18,11 @@ function App() {
   };
 
   return (
-    <div>
-      <button onClick={handleLogout}>Logout</button>
+    <div className='button-logout'>
+      <div className='d-flex align-items-center justify-content-center'>
+        
+        <button onClick={handleLogout}><FontAwesomeIcon icon={faRightFromBracket} /> Logout</button>
+      </div>
     </div>
   );
 }

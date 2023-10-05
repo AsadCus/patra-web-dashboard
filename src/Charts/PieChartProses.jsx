@@ -13,7 +13,7 @@ const DoughnutChartWithIcon = () => {
     const token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/ticket/summary', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data);
+        // console.log(result.data.data);
         setChartExternal(result.data.data.status.process);
         setAllprocess(result.data.data.total_ticket);
       })
@@ -25,7 +25,7 @@ const DoughnutChartWithIcon = () => {
     //   labels: ['Label 1', 'Label 2', 'Label 3'],
       datasets: [
         {
-          data: [ChartExternal.value, Allprocess],
+          data: [ChartExternal, Allprocess],
           // data: [76, 86],
           backgroundColor: ['blue', 'white'],
           borderColor: ['blue'],

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
-import axios from 'axios';
+import axios, { all } from 'axios';
 import { useState } from 'react';
 
 
@@ -13,21 +13,23 @@ let DoughnutChartWithIcon = () => {
     let token = sessionStorage.getItem("jwttoken");
      axios.get('https://apipatra.spero-lab.id/api/ticket/summary', { headers: {"Authorization" : `Bearer ${token}`} })
       .then((result) => {
-        console.log(result.data.data);
+        // console.log(result.data.data);
         setChartExternal(result.data.data.status.open);
         setAllOpen(result.data.data.total_ticket);
       })
       .catch((error) => console.log(error));
 
+      console.log('ALLLLLLLLL', AllOpen)
+
       // console.log('')
-      console.log('WOIIIIIIIIIIIIIII', ChartExternal.value)
+      // console.log('WOIIIIIIIIIIIIIII', ChartExternal.value)
 
     // Data for the doughnut chart
     let data = {
     //   labels: ['Label 1', 'Label 2', 'Label 3'],
       datasets: [
         {
-          data: [parseInt(ChartExternal.value), parseInt(AllOpen)],
+          data: [ChartExternal, AllOpen],
           // data: [76, 86],
           backgroundColor: ['blue', 'white'],
           borderColor: ['blue'],
